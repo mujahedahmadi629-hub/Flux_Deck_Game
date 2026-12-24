@@ -38,6 +38,7 @@ int main()
 
 	//populate the vector with cards
 	create_deck(flux_deck);
+	cout << "Total cards: " << flux_deck.size() << endl;
 
 	//shuffle the cards
 	cout << "Before Shuffle" << endl;
@@ -90,20 +91,35 @@ int get_card_value(char the_card_value) {
 }
 
 void create_deck(vector <Card*>& flux_deck) {
-	bool charge;
-	string suit;
-	char value;
 
-	for (int i = 0; i < 50; i++) {
+	char values[5] = {'A', 'B', 'C', 'D', 'E'};
 
-		value = get_value();
-		suit = get_suit();
-		charge = get_charge(i);
+	string suits[5] = {
+		"Mercury",
+		"Venus",
+		"Mars",
+		"Jupiter",
+		"Saturn"
+	};
 
-		//put a new card on the heap and assign it to a pointer
-		Card* theCard = new Card{ value, suit, charge };
-		flux_deck.push_back(theCard);
+	for (int s = 0; s < 5; s++) {
+		for (int v = 0; v < 5; v++){
+			for (int c = 0; c < 2; c++){
+				bool charge = (c == 0);
+
+				Card* theCard = new Card{
+					values[v],
+					suits[s],
+					charge
+				};
+
+				flux_deck.push_back(theCard);
+
+			
+			}
+		}
 	}
+	
 }
 
 void test_shuffle(vector <Card*>& flux_deck) {
