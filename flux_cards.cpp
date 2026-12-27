@@ -217,6 +217,25 @@ void play_game(vector<Card *> &flux_deck)
 		round_number++;
 		cout << "==================================" << endl;
 	}
+	// FINAL GAME RESULT
+
+	cout << "\n=========FINAL RESULT============" << endl;
+
+	if (computer_score > human_score)
+	{
+		cout << "Computer wins the game!" << endl;
+	}
+	else if (human_score > computer_score)
+	{
+		cout << "Human wins the game!" << endl;
+	}
+	else
+	{
+		cout << "The game is a draw!" << endl;
+	}
+
+	cout << "Final Computer Score: " << computer_score << endl;
+	cout << "Final Human Score: " << human_score << endl;
 }
 
 int get_card_value(char the_card_value)
