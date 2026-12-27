@@ -6,6 +6,8 @@
 #include <ctime>   // Needed for time()
 #include <vector> //need for vectors
 #include <algorithm> //needed for the random shuffle
+#include <random>
+
 
 
 using namespace std;
@@ -131,7 +133,12 @@ void test_shuffle(vector <Card*>& flux_deck) {
 
 //we send in a vector of points - no need to return a value
 void shuffle_cards(vector <Card*>& flux_deck) {
-	random_shuffle(flux_deck.begin(), flux_deck.end());
+
+	random_device rd;
+	mt19937 gen(rd());
+
+	shuffle(flux_deck.begin(), flux_deck.end(), gen);
+	
 }
 
 //return the value for each card
