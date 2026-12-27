@@ -63,10 +63,13 @@ void play_game(vector<Card *> &flux_deck)
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
 
+	// STAGE 1: Adjust card values
 	computer_value = adjust_card_value(computer_value, round_number);
 	human_value = adjust_card_value(human_value, round_number);
 
 	cout << "\nRound:" << round_number << endl;
+
+	cout << "\nSTAGE 1: Value Adjustment" << endl;
 
 	cout << "Computer adjusted value: " << computer_value << endl;
 	cout << "Human adjusted value: " << human_value << endl;
@@ -76,20 +79,61 @@ void play_game(vector<Card *> &flux_deck)
 
 	if (computer_out && human_out)
 	{
-		cout << " A draw! Both cards are outside the valid range. ";
+		cout << "Draw! Both cards are outside the valid range. " << endl;
+		return;
 	}
 	else if (computer_out)
 	{
-		cout << "Human wins! Computer card is outside the valid range.";
+		cout << "Human wins! Computer card is outside the valid range." << endl;
+		return;
 	}
 	else if (human_out)
 	{
-		cout << " Computer winds! Human card is outside the valid range.";
+		cout << " Computer winds! Human card is outside the valid range." << endl;
+		return;
+	}
+
+	// STAGE 2: Compare suits
+	cout << "\nSTAGE 2: Suit Comparison" << endl;
+
+	cout << "Computer suit: " << computer_card->suit << endl;
+	cout << "Human suit: " << human_card->suit << endl;
+
+	int computer_suit_result =
+		compare_suits(computer_card->suit, human_card->suit);
+
+	int human_suit_result =
+		compare_suits(human_card->suit, computer_card->suit);
+
+	if (computer_suit_result > 0)
+	{
+
+		computer_value += computer_suit_result;
+
+		cout << "Computer wins the suit comparison!" << endl;
+		cout << "Computer receives a value bonus of "
+			 << computer_suit_result << "." << endl;
+	}
+	else if (human_suit_result > 0)
+	{
+		human_value += human_suit_result;
+
+		cout << "Human wins the suit comparison!" << endl;
+		cout << "Human receives a value bonus of "
+			 << human_suit_result << "." << endl;
 	}
 	else
 	{
-		cout << " Both cards remain in range. Further game stages are required.";
+		cout << "Both suits are equal. No value bonus." << endl;
 	}
+
+	cout << "Computer value after Stage 2: "
+		 << computer_value << endl;
+
+	cout << "Human value after Stage 2: "
+		 << human_value << endl;
+
+	cout << "\nStage 2 completed. Stage 3 is next. " << endl;
 }
 
 int get_card_value(char the_card_value)
