@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <string>
 #include <cstdlib>
 #include <ctime>
 #include <vector>
@@ -64,151 +65,158 @@ void play_game(vector<Card *> &flux_deck)
 	int computer_score = 0;
 	int human_score = 0;
 
-	Card *computer_card = flux_deck[0];
-	Card *human_card = flux_deck[1];
-
-	int computer_value = get_card_value(computer_card->value);
-	int human_value = get_card_value(human_card->value);
-
-	// STAGE 1: Value Adjustment
-
-	computer_value = adjust_card_value(computer_value, round_number);
-	human_value = adjust_card_value(human_value, round_number);
-
-	cout << "\nRound: " << round_number << endl;
-
-	cout << "\nSTAGE 1: Value Adjustment" << endl;
-
-	cout << "Computer adjusted value: " << computer_value << endl;
-	cout << "Human adjusted value: " << human_value << endl;
-
-	bool computer_out = (computer_value < 1 || computer_value > 5);
-	bool human_out = (human_value < 1 || human_value > 5);
-
-	if (computer_out && human_out)
+	int deck_index = 0;
+	while (deck_index + 1 < flux_deck.size())
 	{
-		cout << "Draw! Both cards are outside the valid range." << endl;
-	}
-	else if (computer_out)
-	{
-		cout << "Human wins! Computer card is outside the valid range." << endl;
-		human_score++;
-	}
-	else if (human_out)
-	{
-		cout << "Computer wins! Human card is outside the valid range." << endl;
-		computer_score++;
-	}
-	else
-	{
-		// STAGE 2: Suit Comparison
 
-		cout << "\nSTAGE 2: Suit Comparison" << endl;
+		Card *computer_card = flux_deck[deck_index];
+		Card *human_card = flux_deck[deck_index + 1];
 
-		cout << "Computer suit: " << computer_card->suit << endl;
-		cout << "Human suit: " << human_card->suit << endl;
+		int computer_value = get_card_value(computer_card->value);
+		int human_value = get_card_value(human_card->value);
 
-		int computer_suit_result =
-			compare_suits(computer_card->suit, human_card->suit);
+		// STAGE 1: Value Adjustment
 
-		int human_suit_result =
-			compare_suits(human_card->suit, computer_card->suit);
+		computer_value = adjust_card_value(computer_value, round_number);
+		human_value = adjust_card_value(human_value, round_number);
 
-		if (computer_suit_result > 0)
+		cout << "\nRound: " << round_number << endl;
+
+		cout << "\nSTAGE 1: Value Adjustment" << endl;
+
+		cout << "Computer adjusted value: " << computer_value << endl;
+		cout << "Human adjusted value: " << human_value << endl;
+
+		bool computer_out = (computer_value < 1 || computer_value > 5);
+		bool human_out = (human_value < 1 || human_value > 5);
+
+		if (computer_out && human_out)
 		{
-			computer_value += computer_suit_result;
-
-			cout << "Computer wins the suit comparison!" << endl;
-			cout << "Computer receives a value bonus of "
-				 << computer_suit_result << "." << endl;
+			cout << "Draw! Both cards are outside the valid range." << endl;
 		}
-		else if (human_suit_result > 0)
+		else if (computer_out)
 		{
-			human_value += human_suit_result;
-
-			cout << "Human wins the suit comparison!" << endl;
-			cout << "Human receives a value bonus of "
-				 << human_suit_result << "." << endl;
-		}
-		else
-		{
-			cout << "Both suits are equal. No value bonus." << endl;
-		}
-
-		cout << "Computer value after Stage 2: "
-			 << computer_value << endl;
-
-		cout << "Human value after Stage 2: "
-			 << human_value << endl;
-
-		// STAGE 3: Final Comparison
-
-		cout << "\nSTAGE 3: Final Comparison" << endl;
-
-		cout << "Computer final value: " << computer_value << endl;
-		cout << "Human final value: " << human_value << endl;
-
-		if (computer_value > human_value)
-		{
-			cout << "Computer wins the round!" << endl;
-			computer_score++;
-		}
-		else if (human_value > computer_value)
-		{
-			cout << "Human wins the round!" << endl;
+			cout << "Human wins! Computer card is outside the valid range." << endl;
 			human_score++;
 		}
+		else if (human_out)
+		{
+			cout << "Computer wins! Human card is outside the valid range." << endl;
+			computer_score++;
+		}
 		else
 		{
-			cout << "Both cards have equal values." << endl;
+			// STAGE 2: Suit Comparison
 
-			if (computer_card->charge == human_card->charge)
+			cout << "\nSTAGE 2: Suit Comparison" << endl;
+
+			cout << "Computer suit: " << computer_card->suit << endl;
+			cout << "Human suit: " << human_card->suit << endl;
+
+			int computer_suit_result =
+				compare_suits(computer_card->suit, human_card->suit);
+
+			int human_suit_result =
+				compare_suits(human_card->suit, computer_card->suit);
+
+			if (computer_suit_result > 0)
 			{
-				cout << "Both charges are equal. The round is a draw!" << endl;
-				cout << "Each player receives one point." << endl;
+				computer_value += computer_suit_result;
 
-				computer_score++;
-				human_score++;
+				cout << "Computer wins the suit comparison!" << endl;
+				cout << "Computer receives a value bonus of "
+					 << computer_suit_result << "." << endl;
 			}
-			else if (round_number % 2 == 1)
+			else if (human_suit_result > 0)
 			{
-				// Odd round: Negative charge wins
+				human_value += human_suit_result;
 
-				if (!computer_card->charge)
-				{
-					cout << "Computer wins with Negative charge!" << endl;
-					computer_score++;
-				}
-				else
-				{
-					cout << "Human wins with Negative charge!" << endl;
-					human_score++;
-				}
+				cout << "Human wins the suit comparison!" << endl;
+				cout << "Human receives a value bonus of "
+					 << human_suit_result << "." << endl;
 			}
 			else
 			{
-				// Even round: Positive charge wins
+				cout << "Both suits are equal. No value bonus." << endl;
+			}
 
-				if (computer_card->charge)
+			cout << "Computer value after Stage 2: "
+				 << computer_value << endl;
+
+			cout << "Human value after Stage 2: "
+				 << human_value << endl;
+
+			// STAGE 3: Final Comparison
+
+			cout << "\nSTAGE 3: Final Comparison" << endl;
+
+			cout << "Computer final value: " << computer_value << endl;
+			cout << "Human final value: " << human_value << endl;
+
+			if (computer_value > human_value)
+			{
+				cout << "Computer wins the round!" << endl;
+				computer_score++;
+			}
+			else if (human_value > computer_value)
+			{
+				cout << "Human wins the round!" << endl;
+				human_score++;
+			}
+			else
+			{
+				cout << "Both cards have equal values." << endl;
+
+				if (computer_card->charge == human_card->charge)
 				{
-					cout << "Computer wins with Positive charge!" << endl;
+					cout << "Both charges are equal. The round is a draw!" << endl;
+					cout << "Each player receives one point." << endl;
+
 					computer_score++;
+					human_score++;
+				}
+				else if (round_number % 2 == 1)
+				{
+					// Odd round: Negative charge wins
+
+					if (!computer_card->charge)
+					{
+						cout << "Computer wins with Negative charge!" << endl;
+						computer_score++;
+					}
+					else
+					{
+						cout << "Human wins with Negative charge!" << endl;
+						human_score++;
+					}
 				}
 				else
 				{
-					cout << "Human wins with Positive charge!" << endl;
-					human_score++;
+					// Even round: Positive charge wins
+
+					if (computer_card->charge)
+					{
+						cout << "Computer wins with Positive charge!" << endl;
+						computer_score++;
+					}
+					else
+					{
+						cout << "Human wins with Positive charge!" << endl;
+						human_score++;
+					}
 				}
 			}
 		}
+
+		// SCOREBOARD
+
+		cout << "\n========= SCOREBOARD ==========" << endl;
+		cout << "Computer Score: " << computer_score << endl;
+		cout << "Human Score: " << human_score << endl;
+		deck_index += 2;
+		round_number++;
+		cout << "==================================" << endl;
 	}
-
-	// SCOREBOARD
-
-	cout << "\n========= SCOREBOARD ==========" << endl;
-	cout << "Computer Score: " << computer_score << endl;
-	cout << "Human Score: " << human_score << endl;
-	cout << "==================================" << endl;
 }
 
 int get_card_value(char the_card_value)
