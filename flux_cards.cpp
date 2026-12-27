@@ -367,8 +367,10 @@ void test_shuffle(vector<Card *> &flux_deck)
 	{
 		cout << flux_deck[i]->value
 			 << " of " << flux_deck[i]->suit
-			 << " with a " << flux_deck[i]->charge
+			 <<" with a "
+			 << (flux_deck[i]->charge ? "Positive" : "Negative")
 			 << " charge" << endl;
+			 
 	}
 }
 
