@@ -133,7 +133,46 @@ void play_game(vector<Card *> &flux_deck)
 	cout << "Human value after Stage 2: "
 		 << human_value << endl;
 
-	cout << "\nStage 2 completed. Stage 3 is next. " << endl;
+	// STAGE 3: Final Comparison
+	cout << "\nSTAGE 3: Final Comparison" << endl;
+
+	cout << "Computer final value: " << computer_value << endl;
+	cout << "Human final value: " << human_value << endl;
+
+	if (computer_value > human_value)
+	{
+		cout << "Computer wins the round!" << endl;
+	}
+	else if (human_value > computer_value)
+	{
+		cout << "Human wins the round!" << endl;
+	}
+	else
+	{
+		cout << "Both cards have equal values." << endl;
+
+		if (computer_card->charge == human_card->charge)
+		{
+			cout << "Both charges are equal. The round is a draw!" << endl;
+			cout << "Each player receives one point." << endl;
+		}
+		else if (round_number % 2 == 1)
+		{
+			// odd round: Negative charge wins
+			if (!computer_card->charge)
+				cout << "Computer wins with Negative charge!" << endl;
+			else
+				cout << "Human wins with Negative charge!" << endl;
+		}
+		else
+		{
+			// Even round: Positive charge wins
+			if (computer_card->charge)
+				cout << "Computer wins with Positive charge!" << endl;
+			else
+				cout << " Human wins with Positive charge" << endl;
+		}
+	}
 }
 
 int get_card_value(char the_card_value)
