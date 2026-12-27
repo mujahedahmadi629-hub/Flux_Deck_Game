@@ -26,6 +26,7 @@ void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
 void play_game(vector <Card*>& flux_deck);
 int get_card_value(char card_value);
+int adjust_card_value(int value, int round_number);
 
 
 
@@ -54,20 +55,40 @@ int main()
 }
 
 void play_game(vector <Card*>& flux_deck) {
+
+	int round_number = 1;
+
 	Card* computer_card = flux_deck[0];
 	Card* human_card = flux_deck[1];
 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
-	if (computer_value > human_value) {
-		cout << "Computer wins!";
+
+	computer_value = adjust_card_value(computer_value, round_number);
+	human_value = adjust_card_value (human_value, round_number);
+
+	cout << "\nRound:" << round_number << endl;
+
+	cout << "Computer adjusted value: " <<computer_value << endl;
+	cout << "Human adjusted value: " << human_value << endl;
+
+	bool computer_out = (computer_value < 1 || computer_value > 5);
+	bool human_out = (human_value < 1 || human_value > 5);
+
+	if (computer_out && human_out) {
+		cout << " A draw! Both cards are outside the valid range. ";
+
 	}
-	else if (human_value > computer_value) {
-		cout << "Human wins!";
+	else if (computer_out) {
+		cout << "Human wins! Computer card is outside the valid range.";
+	}
+	else if (human_out) {
+		cout << " Computer winds! Human card is outside the valid range.";
 	}
 	else {
-		cout << "A draw!";
+		cout << " Both cards remain in range. Further game stages are required.";
 	}
+	
 }
 
 int get_card_value(char the_card_value) {
@@ -90,6 +111,14 @@ int get_card_value(char the_card_value) {
 		break;
 	}
 	return int_value;
+}
+int adjust_card_value(int value, int round_number) {
+	if (round_number % 2 == 1) {
+		return value - 1;
+	}
+	else {
+		return value + 1;
+	}
 }
 
 void create_deck(vector <Card*>& flux_deck) {
